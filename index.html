@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TravelTec GMT — Haute Horlogerie Scroll Experience</title>
+    <meta
+      name="description"
+      content="An interactive scroll-driven horological showcase of the Patravi TravelTec GMT Azure Edition. Explore Caliber CFB 1901.1 disassembled layer by layer."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Minimal Luxury Preloader -->
+    <div id="preloader" class="preloader" aria-live="polite">
+      <div class="preloader-inner">
+        <div class="preloader-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
+            <circle cx="24" cy="24" r="20" stroke="rgba(56,198,244,0.28)" stroke-width="1" />
+            <circle
+              id="preloader-ring"
+              cx="24"
+              cy="24"
+              r="20"
+              stroke="#38c6f4"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-dasharray="125.66"
+              stroke-dashoffset="125.66"
+              transform="rotate(-90 24 24)"
+            />
+            <path
+              d="M24 14C28.5 14 32 17.5 32 22C30 20.5 27.5 20 25 21C26.5 18 25.5 15.5 24 14ZM34 24C34 28.5 30.5 32 26 32C27.5 30 28 27.5 27 25C30 26.5 32.5 25.5 34 24ZM24 34C19.5 34 16 30.5 16 26C18 27.5 20.5 28 23 27C21.5 30 22.5 32.5 24 34ZM14 24C14 19.5 17.5 16 22 16C20.5 18 20 20.5 21 23C18 21.5 15.5 22.5 14 24Z"
+              fill="#38c6f4"
+            />
+          </svg>
+        </div>
+        <div class="preloader-label">
+          <span>CALIBER CFB 1901.1</span>
+          <span id="preloader-pct" class="mono">0%</span>
+        </div>
+        <div class="preloader-track">
+          <div id="preloader-bar" class="preloader-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fixed Glass Navigation -->
+    <header id="site-header" class="site-header">
+      <a href="#experience" class="brand" aria-label="TravelTec GMT Home">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
+            <circle cx="16" cy="16" r="14" stroke="rgba(56,198,244,0.45)" stroke-width="1" />
+            <path
+              d="M16 7.5C19.8 7.5 22.8 10.5 22.8 14.3C21.1 13 18.9 12.6 16.8 13.4C18.1 10.9 17.3 8.8 16 7.5ZM24.5 16C24.5 19.8 21.5 22.8 17.7 22.8C19 21.1 19.4 18.9 18.6 16.8C21.1 18.1 23.2 17.3 24.5 16ZM16 24.5C12.2 24.5 9.2 21.5 9.2 17.7C10.9 19 13.1 19.4 15.2 18.6C13.9 21.1 14.7 23.2 16 24.5ZM7.5 16C7.5 12.2 10.5 9.2 14.3 9.2C13 10.9 12.6 13.1 13.4 15.2C10.9 13.9 8.8 14.7 7.5 16Z"
+              fill="#38c6f4"
+            />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">TRAVELTEC GMT</span>
+          <span class="brand-sub">LUZERN · SWITZERLAND</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#experience" class="nav-link active">Showcase</a>
+        <a href="#anatomy" class="nav-link">Anatomy</a>
+        <a href="#caliber" class="nav-link">Caliber</a>
+        <a href="#specifications" class="nav-link">Specifications</a>
+      </nav>
+
+      <button type="button" class="btn-inquiry" data-open-modal>
+        <span>Private Inquiry</span>
+      </button>
+    </header>
+
+    <main>
+      <!-- ===============================================================
+           HERO + SCROLL-DRIVEN 3D DISASSEMBLY STAGE (520vh)
+           =============================================================== -->
+      <section id="experience" class="scroll-stage" aria-label="Scroll-driven watch disassembly">
+        <div class="stage-sticky">
+          <!-- DPR-scaled Canvas Frame Renderer -->
+          <canvas id="watch-canvas" aria-hidden="true"></canvas>
+
+          <!-- Ambient Vignette & Studio Floor Seamless Blend -->
+          <div class="stage-vignette" aria-hidden="true"></div>
+          <div class="stage-top-gradient" aria-hidden="true"></div>
+          <div class="stage-bottom-gradient" aria-hidden="true"></div>
+          <div class="stage-glow" aria-hidden="true"></div>
+
+          <!-- Right-side Vertical Chapter Progress Rail -->
+          <aside class="chapter-rail" aria-label="Animation Chapters">
+            <div class="rail-track">
+              <div id="rail-progress" class="rail-progress"></div>
+            </div>
+            <button type="button" class="rail-dot active" data-progress="0.02" aria-label="Chapter 1: Assembled">
+              <span class="rail-tooltip">01 · Assembled</span>
+            </button>
+            <button type="button" class="rail-dot" data-progress="0.30" aria-label="Chapter 2: Deconstruction">
+              <span class="rail-tooltip">02 · Deconstruction</span>
+            </button>
+            <button type="button" class="rail-dot" data-progress="0.58" aria-label="Chapter 3: Exploded Caliber">
+              <span class="rail-tooltip">03 · Exploded Caliber</span>
+            </button>
+            <button type="button" class="rail-dot" data-progress="0.79" aria-label="Chapter 4: Reassembly">
+              <span class="rail-tooltip">04 · Reassembly</span>
+            </button>
+            <button type="button" class="rail-dot" data-progress="0.96" aria-label="Chapter 5: Silhouette">
+              <span class="rail-tooltip">05 · Complete</span>
+            </button>
+          </aside>
+
+          <!-- Bottom-left Telemetry + Cinematic Autoplay Control -->
+          <div class="stage-hud">
+            <button type="button" id="autoplay-btn" class="hud-play" aria-pressed="false" title="Toggle cinematic auto-scrub">
+              <svg id="icon-play" viewBox="0 0 16 16" width="12" height="12" fill="currentColor">
+                <path d="M4.2 2.8L12.8 8L4.2 13.2V2.8Z" />
+              </svg>
+              <svg id="icon-pause" viewBox="0 0 16 16" width="12" height="12" fill="currentColor" hidden>
+                <rect x="3.5" y="3" width="3" height="10" rx="0.6" />
+                <rect x="9.5" y="3" width="3" height="10" rx="0.6" />
+              </svg>
+              <span id="autoplay-label">Auto-Scrub</span>
+            </button>
+            <span class="hud-divider" aria-hidden="true"></span>
+            <span id="frame-readout" class="hud-frame mono">FRAME 001 / 096</span>
+          </div>
+
+          <!-- CHAPTER 01: Hero Assembled (0.00 -> 0.17) -->
+          <div class="story-beat beat-hero" data-start="0.0" data-end="0.18">
+            <div class="beat-hero-copy">
+              <p class="eyebrow">
+                <span class="eyebrow-line"></span>
+                PATRAVI COLLECTION · AZURE EDITION
+              </p>
+              <h1 class="display-title">
+                TravelTec<br />
+                <em>GMT</em>
+              </h1>
+              <p class="hero-lead">
+                Three time zones. One engineered architecture.<br />
+                Scroll to disassemble Caliber CFB&nbsp;1901.1 in real time.
+              </p>
+              <div class="hero-actions">
+                <button type="button" class="btn-primary" data-scroll-to="0.58">
+                  <span>Inspect Exploded View</span>
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+                <a href="#specifications" class="btn-ghost">Specifications</a>
+              </div>
+            </div>
+
+            <div class="hero-spec-strip" aria-label="Headline watch metrics">
+              <div class="spec-chip">
+                <span class="spec-val mono">46.6<small>MM</small></span>
+                <span class="spec-lbl">Stainless Steel</span>
+              </div>
+              <div class="spec-chip">
+                <span class="spec-val mono">3<small>TZ</small></span>
+                <span class="spec-lbl">Time Zones</span>
+              </div>
+              <div class="spec-chip">
+                <span class="spec-val mono">39<small>JWL</small></span>
+                <span class="spec-lbl">CFB 1901.1</span>
+              </div>
+              <div class="spec-chip">
+                <span class="spec-val mono">COSC</span>
+                <span class="spec-lbl">Chronometer</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scroll Cue (visible only near top) -->
+          <div id="scroll-cue" class="scroll-cue" aria-hidden="true">
+            <span class="mono">SCROLL TO DISASSEMBLE</span>
+            <span class="scroll-mouse">
+              <span class="scroll-wheel"></span>
+            </span>
+          </div>
+
+          <!-- CHAPTER 02: Disassembly Begins (0.21 -> 0.41) -->
+          <div class="story-beat beat-split" data-start="0.21" data-end="0.41">
+            <div class="glass-card card-bottom-left">
+              <p class="eyebrow"><span class="eyebrow-dot"></span>02 / DECONSTRUCTION</p>
+              <h2 class="beat-title">Sapphire &amp; Rotating Flange</h2>
+              <p class="beat-desc">
+                The domed, dual-AR sapphire crystal lifts away from the bidirectional 24-hour GMT
+                ring — engineered to glide seamlessly via the patented East/West monopusher at
+                10&nbsp;o&rsquo;clock.
+              </p>
+              <div class="beat-meta mono">
+                <span>DOMED SAPPHIRE</span>
+                <span>·</span>
+                <span>24H INNER SCALE</span>
+                <span>·</span>
+                <span>50M RATED</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- CHAPTER 03: FULL EXPLODED ARCHITECTURE (0.45 -> 0.69) -->
+          <div class="story-beat beat-exploded" data-start="0.45" data-end="0.69">
+            <div class="exploded-header">
+              <p class="eyebrow"><span class="eyebrow-dot"></span>03 / EXPLODED ARCHITECTURE</p>
+              <h2 class="beat-title-lg">Caliber CFB 1901.1 — Layer by Layer</h2>
+            </div>
+
+            <!-- Coordinate-Locked Hotspots over Actual Canvas Frame -->
+            <div id="hotspot-layer" class="hotspot-layer" aria-label="Interactive exploded watch parts"></div>
+
+            <!-- Compact Bottom Readout Strip for Active Hotspot -->
+            <div id="hotspot-readout" class="hotspot-readout glass-card" aria-live="polite">
+              <div class="readout-index mono" id="readout-num">05 / 08</div>
+              <div class="readout-copy">
+                <h3 id="readout-title">Automatic Chronograph Movement</h3>
+                <p id="readout-desc">
+                  COSC-certified Caliber CFB 1901.1 featuring 39 jewels, 28,800 vph beat rate, and
+                  42-hour power reserve with integrated multi-timezone switching module.
+                </p>
+              </div>
+              <div class="readout-spec mono" id="readout-spec">28.6 MM × 7.3 MM</div>
+            </div>
+          </div>
+
+          <!-- CHAPTER 04: Reassembly Pulse (0.73 -> 0.87) -->
+          <div class="story-beat beat-reassembly" data-start="0.73" data-end="0.87">
+            <div class="glass-card card-bottom-right">
+              <p class="eyebrow"><span class="eyebrow-dot"></span>04 / REASSEMBLY</p>
+              <h2 class="beat-title">Hermetic Swiss Precision</h2>
+              <p class="beat-desc">
+                Every gasket, bridge, and chronograph pusher seats back into the 46.6&nbsp;mm
+                brushed steel chassis. A screw-down azure crown locks the case to 5&nbsp;ATM water
+                resistance.
+              </p>
+              <div class="beat-meta mono">
+                <span>SCREW-DOWN CROWN</span>
+                <span>·</span>
+                <span>316L STEEL</span>
+                <span>·</span>
+                <span>5 ATM</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- CHAPTER 05: Complete Silhouette Finale (0.90 -> 1.00) -->
+          <div class="story-beat beat-finale" data-start="0.90" data-end="1.01">
+            <div class="finale-lockup">
+              <p class="eyebrow center"><span class="eyebrow-line"></span>05 / COMPLETE ARCHITECTURE<span class="eyebrow-line"></span></p>
+              <h2 class="display-subtitle">Engineered for every meridian.</h2>
+              <div class="finale-actions">
+                <a href="#anatomy" class="btn-primary">
+                  <span>Explore Full Anatomy</span>
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M8 3v10M4 9l4 4 4-4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+                <button type="button" class="btn-ghost" data-scroll-to="0.0">Replay Disassembly</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SECTION 02: INTERACTIVE LAYER ANATOMY EXPLORER
+           =============================================================== -->
+      <section id="anatomy" class="section anatomy-section">
+        <div class="container">
+          <div class="section-header reveal">
+            <p class="eyebrow"><span class="eyebrow-line"></span>HOROLOGICAL ANATOMY</p>
+            <h2 class="section-title">Eight layers of <em>mechanical mastery</em></h2>
+            <p class="section-lead">
+              Select any assembly layer below to examine the architecture bridging the domed
+              sapphire crystal, azure chronograph dial, and sculpted rubber strap.
+            </p>
+          </div>
+
+          <div class="anatomy-showcase reveal">
+            <div class="anatomy-visual">
+              <img
+                src="assets/img/exploded-watch.webp"
+                alt="Exploded technical view of the Patravi TravelTec GMT watch showing every internal layer"
+                class="anatomy-img"
+                loading="lazy"
+              />
+              <div class="anatomy-scanline" id="anatomy-focus-marker" aria-hidden="true"></div>
+            </div>
+
+            <div class="anatomy-tabs" role="tablist" aria-label="Watch component layers">
+              <button type="button" class="anatomy-tab active" role="tab" aria-selected="true" data-layer="0">
+                <span class="tab-num mono">01</span>
+                <span class="tab-name">Sapphire Crystal</span>
+              </button>
+              <button type="button" class="anatomy-tab" role="tab" aria-selected="false" data-layer="1">
+                <span class="tab-num mono">02</span>
+                <span class="tab-name">24H GMT Bezel</span>
+              </button>
+              <button type="button" class="anatomy-tab" role="tab" aria-selected="false" data-layer="2">
+                <span class="tab-num mono">03</span>
+                <span class="tab-name">Azure Dial</span>
+              </button>
+              <button type="button" class="anatomy-tab" role="tab" aria-selected="false" data-layer="3">
+                <span class="tab-num mono">04</span>
+                <span class="tab-name">Date Ring</span>
+              </button>
+              <button type="button" class="anatomy-tab" role="tab" aria-selected="false" data-layer="4">
+                <span class="tab-num mono">05</span>
+                <span class="tab-name">CFB 1901.1</span>
+              </button>
+              <button type="button" class="anatomy-tab" role="tab" aria-selected="false" data-layer="5">
+                <span class="tab-num mono">06</span>
+                <span class="tab-name">Steel Case</span>
+              </button>
+              <button type="button" class="anatomy-tab" role="tab" aria-selected="false" data-layer="6">
+                <span class="tab-num mono">07</span>
+                <span class="tab-name">Crown &amp; Pushers</span>
+              </button>
+              <button type="button" class="anatomy-tab" role="tab" aria-selected="false" data-layer="7">
+                <span class="tab-num mono">08</span>
+                <span class="tab-name">Rubber Strap</span>
+              </button>
+            </div>
+
+            <div class="anatomy-detail glass-card" id="anatomy-detail">
+              <div class="detail-meta">
+                <span class="detail-badge mono" id="layer-badge">LAYER 01 · OPTICS</span>
+                <span class="detail-metric mono" id="layer-metric">DUAL-SIDE AR</span>
+              </div>
+              <h3 id="layer-title">Domed Sapphire Crystal</h3>
+              <p id="layer-desc">
+                Precision-ground curved sapphire rated 9 on the Mohs hardness scale with double-sided
+                anti-reflective coating, ensuring razor-sharp legibility across all three time zones
+                under direct sunlight or cockpit glare.
+              </p>
+              <div class="detail-specs" id="layer-specs">
+                <div><span class="mono">MATERIAL</span><strong>Synthetic Sapphire</strong></div>
+                <div><span class="mono">TREATMENT</span><strong>Dual Anti-Reflective</strong></div>
+                <div><span class="mono">PROFILE</span><strong>Domed Contour</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SECTION 03: CALIBER & INTERACTIVE 3-TIME-ZONE SIMULATOR
+           =============================================================== -->
+      <section id="caliber" class="section caliber-section">
+        <div class="container caliber-grid">
+          <div class="caliber-portrait reveal">
+            <div class="portrait-frame">
+              <img
+                src="assets/img/hero-watch.webp"
+                alt="Carl F. Bucherer Patravi TravelTec GMT Azure Edition close-up portrait"
+                class="portrait-img"
+                loading="lazy"
+              />
+              <div class="portrait-sheen" aria-hidden="true"></div>
+            </div>
+            <div class="portrait-caption mono">
+              <span>REF. AZURE EDITION</span>
+              <span>46.6 MM × 15.5 MM</span>
+            </div>
+          </div>
+
+          <div class="caliber-content reveal">
+            <p class="eyebrow"><span class="eyebrow-line"></span>PATENTED TRI-ZONE COMPLICATION</p>
+            <h2 class="section-title">Command <em>three meridians</em> at a single push</h2>
+            <p class="section-lead">
+              The signature 10&nbsp;o&rsquo;clock monopusher shifts the internal 24-hour flange East
+              or West in crisp one-hour increments — leaving your local hour, reference hand, and
+              chronograph running uninterrupted.
+            </p>
+
+            <!-- Interactive Live GMT Simulator -->
+            <div class="gmt-simulator glass-card">
+              <div class="sim-top">
+                <div>
+                  <span class="mono sim-label">INTERACTIVE FLANGE SIMULATOR</span>
+                  <div class="sim-offset mono" id="sim-zone-label">GMT +02:00 · ZURICH</div>
+                </div>
+                <div class="sim-controls">
+                  <button type="button" class="sim-btn" id="btn-west" aria-label="Shift GMT flange West by 1 hour">
+                    <span>←</span> WEST
+                  </button>
+                  <button type="button" class="sim-btn" id="btn-east" aria-label="Shift GMT flange East by 1 hour">
+                    EAST <span>→</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="sim-dial-row">
+                <div class="sim-ring-wrap" aria-hidden="true">
+                  <div class="sim-ring" id="sim-ring">
+                    <span style="--deg:0deg">24</span>
+                    <span style="--deg:30deg">2</span>
+                    <span style="--deg:60deg">4</span>
+                    <span style="--deg:90deg">6</span>
+                    <span style="--deg:120deg">8</span>
+                    <span style="--deg:150deg">10</span>
+                    <span style="--deg:180deg">12</span>
+                    <span style="--deg:210deg">14</span>
+                    <span style="--deg:240deg">16</span>
+                    <span style="--deg:270deg">18</span>
+                    <span style="--deg:300deg">20</span>
+                    <span style="--deg:330deg">22</span>
+                  </div>
+                  <div class="sim-center">
+                    <span class="sim-center-lbl mono">TZ 3</span>
+                    <strong id="sim-flange-time" class="mono">14:30</strong>
+                  </div>
+                  <div class="sim-marker"></div>
+                </div>
+
+                <div class="sim-clocks">
+                  <div class="sim-clock-row">
+                    <span class="sim-tag mono">TZ 1 · LOCAL</span>
+                    <strong id="clock-local" class="mono">12:30:00</strong>
+                    <small>Luzern / CET</small>
+                  </div>
+                  <div class="sim-clock-row">
+                    <span class="sim-tag mono">TZ 2 · HOME 24H</span>
+                    <strong id="clock-home" class="mono">18:30:00</strong>
+                    <small>Mumbai / IST</small>
+                  </div>
+                  <div class="sim-clock-row highlight">
+                    <span class="sim-tag mono">TZ 3 · FLANGE</span>
+                    <strong id="clock-tz3" class="mono">14:30:00</strong>
+                    <small id="clock-tz3-city">Athens / EET</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="caliber-stats">
+              <div class="stat-box">
+                <span class="stat-num">28,800</span>
+                <span class="stat-lbl mono">VPH · 4 HZ</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num">42<small>h</small></span>
+                <span class="stat-lbl mono">POWER RESERVE</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num">39</span>
+                <span class="stat-lbl mono">RUBY JEWELS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SECTION 04: TECHNICAL SPECIFICATIONS
+           =============================================================== -->
+      <section id="specifications" class="section specs-section">
+        <div class="container">
+          <div class="section-header reveal">
+            <p class="eyebrow"><span class="eyebrow-line"></span>TECHNICAL DOSSIER</p>
+            <h2 class="section-title">Precision <em>Specifications</em></h2>
+          </div>
+
+          <div class="specs-grid reveal">
+            <article class="spec-group">
+              <h3 class="spec-group-title mono">01 · MOVEMENT</h3>
+              <dl class="spec-list">
+                <div><dt>Caliber</dt><dd>CFB 1901.1, automatic</dd></div>
+                <div><dt>Certification</dt><dd>COSC-certified chronometer</dd></div>
+                <div><dt>Dimensions</dt><dd>Ø 28.6 mm × H 7.3 mm</dd></div>
+                <div><dt>Jewels</dt><dd>39 synthetic rubies</dd></div>
+                <div><dt>Frequency</dt><dd>28,800 vph (4 Hz)</dd></div>
+                <div><dt>Power Reserve</dt><dd>42 hours</dd></div>
+              </dl>
+            </article>
+
+            <article class="spec-group">
+              <h3 class="spec-group-title mono">02 · CASE &amp; CRYSTAL</h3>
+              <dl class="spec-list">
+                <div><dt>Material</dt><dd>316L brushed stainless steel</dd></div>
+                <div><dt>Diameter</dt><dd>46.6 mm</dd></div>
+                <div><dt>Thickness</dt><dd>15.5 mm</dd></div>
+                <div><dt>Crystal</dt><dd>Domed sapphire, dual-AR</dd></div>
+                <div><dt>Caseback</dt><dd>Engraved steel + lateral window</dd></div>
+                <div><dt>Water Resistance</dt><dd>50 m (5 ATM)</dd></div>
+              </dl>
+            </article>
+
+            <article class="spec-group">
+              <h3 class="spec-group-title mono">03 · FUNCTIONS</h3>
+              <dl class="spec-list">
+                <div><dt>Time Zones</dt><dd>Three simultaneous displays</dd></div>
+                <div><dt>GMT Control</dt><dd>10 o&rsquo;clock East/West monopusher</dd></div>
+                <div><dt>Chronograph</dt><dd>12-hour, 30-min, central seconds</dd></div>
+                <div><dt>Date</dt><dd>Magnified aperture at 4:30</dd></div>
+                <div><dt>Dial Finish</dt><dd>Azure sunray, recessed counters</dd></div>
+                <div><dt>Bezel</dt><dd>24-hour GMT scale flange</dd></div>
+              </dl>
+            </article>
+
+            <article class="spec-group">
+              <h3 class="spec-group-title mono">04 · STRAP &amp; CLASP</h3>
+              <dl class="spec-list">
+                <div><dt>Strap</dt><dd>Embossed azure vulcanized rubber</dd></div>
+                <div><dt>Stitching</dt><dd>Hand-finished contrast steel thread</dd></div>
+                <div><dt>Crown</dt><dd>Screw-down steel with azure inlay</dd></div>
+                <div><dt>Pushers</dt><dd>Contoured twin chronograph triggers</dd></div>
+                <div><dt>Clasp</dt><dd>Brushed steel folding clasp</dd></div>
+                <div><dt>Lugs</dt><dd>Screwed architectural bar mounts</dd></div>
+              </dl>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Closing Banner -->
+      <section class="closing-cta reveal">
+        <div class="container closing-inner">
+          <p class="eyebrow center"><span class="eyebrow-line"></span>PRIVATE ALLOCATION<span class="eyebrow-line"></span></p>
+          <h2 class="section-title">Experience the <em>TravelTec GMT</em> in person</h2>
+          <p class="section-lead">
+            Arrange a private salon viewing with our horological specialists to inspect Caliber
+            CFB&nbsp;1901.1 on the wrist.
+          </p>
+          <div class="closing-actions">
+            <button type="button" class="btn-primary" data-open-modal>
+              <span>Request Private Viewing</span>
+            </button>
+            <button type="button" class="btn-ghost" data-scroll-to="0.0">Return to Top</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="brand-name">TRAVELTEC GMT</span>
+          <span class="brand-sub">LUZERN · SWITZERLAND · HOROLOGY SHOWCASE</span>
+        </div>
+        <div class="footer-links">
+          <a href="#experience">Disassembly</a>
+          <a href="#anatomy">Anatomy</a>
+          <a href="#caliber">Caliber</a>
+          <a href="#specifications">Specifications</a>
+        </div>
+        <p class="footer-copy mono">
+          Editorial showcase built around TravelTec GMT imagery &amp; sequence.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Private Inquiry Modal -->
+    <div id="inquiry-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+      <div class="modal-card glass-card">
+        <button type="button" class="modal-close" data-close-modal aria-label="Close modal">×</button>
+        <div id="modal-form-view">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>PRIVATE SALON</p>
+          <h2 id="modal-title" class="beat-title">Arrange a Viewing</h2>
+          <p class="modal-desc">
+            Select your preferred boutique city and our specialist team will reach out regarding the
+            TravelTec GMT Azure Edition.
+          </p>
+          <form id="inquiry-form" class="modal-form">
+            <label>
+              <span class="mono">FULL NAME</span>
+              <input type="text" name="name" required placeholder="Elena Vance" />
+            </label>
+            <label>
+              <span class="mono">EMAIL ADDRESS</span>
+              <input type="email" name="email" required placeholder="elena@domain.com" />
+            </label>
+            <label>
+              <span class="mono">PREFERRED SALON</span>
+              <select name="boutique">
+                <option value="Zurich">Zurich · Bahnhofstrasse</option>
+                <option value="Luzern">Luzern · Flagship Maison</option>
+                <option value="Geneva">Geneva · Rue du Rhône</option>
+                <option value="London">London · New Bond Street</option>
+                <option value="Mumbai">Mumbai · Jio World Plaza</option>
+                <option value="Tokyo">Tokyo · Ginza</option>
+              </select>
+            </label>
+            <button type="submit" class="btn-primary btn-full">
+              <span>Confirm Request</span>
+            </button>
+          </form>
+        </div>
+
+        <div id="modal-success-view" class="modal-success" hidden>
+          <div class="success-icon" aria-hidden="true">✓</div>
+          <h2 class="beat-title">Request Received</h2>
+          <p class="modal-desc">
+            Thank you. Your private viewing inquiry for the <strong id="success-boutique">Zurich</strong>
+            salon has been registered in this showcase demo.
+          </p>
+          <button type="button" class="btn-ghost" data-close-modal>Return to Showcase</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
